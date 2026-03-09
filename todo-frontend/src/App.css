@@ -1,0 +1,422 @@
+#root {
+  width: 100%;
+}
+
+.app {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+
+.app-header {
+  margin-bottom: 2rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.user-info {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  opacity: 0.6;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Login screen ─────────────────────────────────────────────────────────── */
+
+.login-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.login-screen h1 { margin: 0; }
+.login-screen p  { margin: 0; opacity: 0.5; }
+
+/* ── Add-task form ────────────────────────────────────────────────────────── */
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.task-form-main {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.task-form-main input {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.task-form-main input:focus { border-color: #646cff; }
+.task-form-main input::placeholder { opacity: 0.35; }
+
+.task-form-meta {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.task-form-meta select,
+.task-form-meta input[type="date"] {
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font-size: 0.85rem;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+}
+
+/* ── Filters ─────────────────────────────────────────────────────────────── */
+
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.filter-tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.tab {
+  padding: 0.3rem 0.85rem;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: all 0.15s;
+}
+
+.tab:hover  { opacity: 0.9; }
+.tab.active { background: rgba(255, 255, 255, 0.1); opacity: 1; }
+
+.filter-selects {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-selects select {
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font-size: 0.825rem;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+}
+
+/* ── Task list ───────────────────────────────────────────────────────────── */
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: background 0.15s;
+}
+
+.task-item:hover { background: rgba(255, 255, 255, 0.07); }
+
+.task-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: #646cff;
+}
+
+/* Title + meta stacked in a column */
+.task-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.task-title {
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.2s;
+}
+
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  opacity: 0.35;
+}
+
+/* Badges row */
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.priority-badge {
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.priority-badge[data-priority="high"] {
+  background: rgba(239, 68, 68, 0.15);
+  color: rgb(239, 68, 68);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.priority-badge[data-priority="medium"] {
+  background: rgba(245, 158, 11, 0.15);
+  color: rgb(245, 158, 11);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.priority-badge[data-priority="low"] {
+  background: rgba(16, 185, 129, 0.15);
+  color: rgb(16, 185, 129);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.due-date {
+  font-size: 0.75rem;
+  opacity: 0.5;
+  white-space: nowrap;
+}
+
+.due-date.overdue {
+  color: rgb(239, 68, 68);
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.category-tag {
+  font-size: 0.72rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(100, 108, 255, 0.15);
+  color: rgb(130, 138, 255);
+  border: 1px solid rgba(100, 108, 255, 0.25);
+  white-space: nowrap;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+
+.btn-secondary {
+  font-size: 0.85rem;
+  padding: 0.35rem 0.8rem;
+  opacity: 0.7;
+}
+
+.btn-delete {
+  flex-shrink: 0;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.8rem;
+  background: transparent;
+  border: 1px solid rgba(255, 80, 80, 0.25);
+  color: rgba(255, 100, 100, 0.7);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-delete:hover {
+  background: rgba(255, 60, 60, 0.12);
+  border-color: rgba(255, 80, 80, 0.55);
+  color: rgb(255, 90, 90);
+}
+
+/* ── Categories management ───────────────────────────────────────────────── */
+
+.cat-section {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.cat-toggle {
+  font-size: 0.825rem;
+  opacity: 0.5;
+  transition: opacity 0.15s;
+}
+
+.cat-toggle:hover { opacity: 0.8; }
+
+.cat-panel {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cat-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.cat-form input {
+  flex: 1;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font-size: 0.875rem;
+  font-family: inherit;
+  outline: none;
+}
+
+.cat-form input:focus { border-color: #646cff; }
+
+.cat-list {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.5rem 0.25rem 0.75rem;
+  border-radius: 20px;
+  background: rgba(100, 108, 255, 0.12);
+  border: 1px solid rgba(100, 108, 255, 0.2);
+  color: rgb(150, 158, 255);
+  font-size: 0.825rem;
+}
+
+.cat-chip button {
+  background: none;
+  border: none;
+  color: inherit;
+  opacity: 0.5;
+  cursor: pointer;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1;
+  transition: opacity 0.15s;
+}
+
+.cat-chip button:hover { opacity: 1; }
+
+/* ── Status / feedback ───────────────────────────────────────────────────── */
+
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 0;
+  opacity: 0.35;
+  font-size: 0.9rem;
+}
+
+.error-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: rgba(255, 60, 60, 0.12);
+  border: 1px solid rgba(255, 60, 60, 0.25);
+  color: rgb(255, 110, 110);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.error-dismiss { opacity: 0.6; font-size: 0.8rem; }
+
+/* ── Select options ──────────────────────────────────────────────────────── */
+
+/* <option> elements ignore parent styles in most browsers — set explicitly */
+select option {
+  background-color: #1a1a1a;
+  color: rgba(255, 255, 255, 0.87);
+}
+
+/* ── Light mode ──────────────────────────────────────────────────────────── */
+
+@media (prefers-color-scheme: light) {
+  .task-form-main input,
+  .task-form-meta select,
+  .task-form-meta input[type="date"],
+  .filter-selects select,
+  .cat-form input {
+    border-color: rgba(0, 0, 0, 0.12);
+    background: rgba(0, 0, 0, 0.03);
+  }
+
+  .task-item {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.07);
+  }
+
+  .task-item:hover { background: rgba(0, 0, 0, 0.06); }
+
+  .filter-tabs { background: rgba(0, 0, 0, 0.04); }
+  .tab.active  { background: rgba(0, 0, 0, 0.08); }
+
+  .cat-section { border-color: rgba(0, 0, 0, 0.07); }
+
+  select option {
+    background-color: #ffffff;
+    color: #213547;
+  }
+}
